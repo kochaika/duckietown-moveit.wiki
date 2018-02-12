@@ -1,6 +1,15 @@
 ## Идея
 Из коробки MoveIt! планирование траекторий нескольких роботов не поддерживает, но поддерживает планирование траекторий нескольких конечностей одного робота. Но можно заставить MoveIt думать, что _N_ роботов - это _N_ конечностей единого робота и тогда все будет хорошо.
 
+### Источники
+[MoveIt! Users Google Group](https://groups.google.com/forum/#!topic/moveit-users/NZfk2PfnxWM): 
+
+```
+Multiple robots is not well supported in MoveIt! right now.
+
+One way you can do it is to combine multiple robots into a single URDF file.  This way MoveIt! thinks about the robots as a single robot and will do the correct self collision checks.  You can attach the base link of each robot to a "dummy" world-attached link (typically with a floating or planar joint).  Obviously this is a bit of a hack, but if you need to use MoveIt with multiple robots this is one option that you can try.
+```
+
 ## Представление робота
 Описание робота задается в [URDF](http://wiki.ros.org/urdf). Это древовидное описание робота, где есть некоторый "base_link" - базовая связь, являющаяся корнем этого дерева.
 
