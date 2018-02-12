@@ -25,3 +25,8 @@ One way you can do it is to combine multiple robots into a single URDF file.  Th
 Видео с планированием движения трех "роботов". В том числе с одним очень "нетривиальным" решением планировщика:
 
 https://youtu.be/h6MN_CfbQE0
+
+## TODO (Problems)
+- Найти причину ошибки `[ERROR] [1518436358.333958696]: State monitor received invalid joint state (number of joint names does not match number of positions)`
+- Автоматически генерить urdf.xacro для _N_ роботов
+- ???
