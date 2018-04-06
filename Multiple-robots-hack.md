@@ -21,12 +21,33 @@ One way you can do it is to combine multiple robots into a single URDF file.  Th
 
 <img src="https://drive.google.com/uc?authuser=0&id=1CoYi55OaSYRLj0mHLTulfStxre4u9-Xc&export=download" width="370" height="275">
 
-## Демо
+## Демо_1 - возможность планирования траекторий группы
 Видео с планированием движения трех "роботов". В том числе с одним очень "нетривиальным" решением планировщика:
 
 https://youtu.be/h6MN_CfbQE0
 
+## Автоматическое генерирование модели
+Скрипт генерирует по модели одного робота следующие данные, сохраняя их в заданный пакет:
+- urdf модель "робота", состоящего из нескольких
+- srdf описание этого робота
+- ompl_planning.yaml - список доступных планировщиков
+- fake_controllers.yaml
+
+Для того, что бы изменения вступили в силу, надо заново загрузить модель:
+```
+roslaunch <packagename> planning_context.launch load_robot_description:=true
+```
+и перезапустить `move_group`:
+```
+roslaunch <packagename> move_group.launch
+```
+
+## Демо_2 - обновление модели робота
+
+https://youtu.be/Ae_jeFz94dc
+
 ## TODO (Problems)
 - Найти причину ошибки `[ERROR] [1518436358.333958696]: State monitor received invalid joint state (number of joint names does not match number of positions)`
-- Автоматически генерить urdf.xacro для _N_ роботов
+- Найти причину ошибки `[ERROR] [1522855725.655154911]: Robot state publisher received an invalid joint state vector`
+- Добавить описание координат роботов при генерации модели
 - ???
